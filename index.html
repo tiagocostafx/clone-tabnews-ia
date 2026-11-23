@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GTA VI: Edição Especial Família — Pedido Oficial para Carol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-pink: #ff2a85;
+      --neon-cyan: #00f0ff;
+      --sunset-orange: #ff7b00;
+      --sunset-purple: #2b0938;
+      --dark-bg: #0d0614;
+      --card-bg: rgba(25, 12, 38, 0.82);
+      --gold: #ffd700;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--dark-bg);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 42, 133, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 85% 40%, rgba(0, 240, 255, 0.15) 0%, transparent 40%),
+        linear-gradient(180deg, #160724 0%, #0d0614 60%, #190822 100%);
+      color: #fff;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* GTA HUD TOP BAR */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(13, 6, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 42, 133, 0.3);
+    }
+
+    .hud-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--sunset-orange), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wanted-stars {
+      display: flex;
+      gap: 4px;
+      font-size: 1.25rem;
+    }
+
+    .star {
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+      animation: pulseStar 1.5s infinite alternate;
+    }
+
+    @keyframes pulseStar {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(1.15); opacity: 1; text-shadow: 0 0 14px var(--gold); }
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 74px 18px 48px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .badge-launch {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--neon-pink), var(--sunset-orange));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.5);
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.1rem;
+      line-height: 0.98;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(255, 42, 133, 0.45);
+    }
+
+    .hero h1 .vice-script {
+      font-family: 'Permanent Marker', cursive;
+      color: var(--neon-cyan);
+      font-size: 2.1rem;
+      display: block;
+      margin-top: -4px;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.8), 2px 2px 0px var(--neon-pink);
+      transform: rotate(-2deg);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #e2d4f0;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    /* POSTER FRAME */
+    .poster-wrapper {
+      position: relative;
+      border-radius: 20px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--neon-pink), var(--sunset-orange), var(--neon-cyan));
+      box-shadow: 0 12px 35px rgba(255, 42, 133, 0.35), 0 0 25px rgba(0, 240, 255, 0.2);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .poster-inner {
+      position: relative;
+      border-radius: 17px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .poster-inner img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .poster-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(13,6,20,0.96) 0%, rgba(13,6,20,0.6) 60%, transparent 100%);
+      padding: 28px 16px 14px;
+      text-align: left;
+    }
+
+    .poster-tag {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .poster-tag span.location {
+      font-family: 'Permanent Marker', cursive;
+      color: var(--neon-pink);
+      font-size: 1.05rem;
+      text-shadow: 0 0 8px rgba(255, 42, 133, 0.8);
+    }
+
+    .poster-caption {
+      font-size: 0.85rem;
+      color: #d6c5e8;
+      margin-top: 2px;
+    }
+
+    /* SECTION HEADERS */
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 1.2px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .section-title span.accent {
+      color: var(--neon-pink);
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: #b9a6cc;
+      margin-bottom: 18px;
+    }
+
+    /* CREW CARDS */
+    .crew-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .crew-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .crew-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-pink);
+    }
+
+    .crew-role {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-cyan);
+      margin-bottom: 2px;
+    }
+
+    .crew-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.8px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .crew-bio {
+      font-size: 0.8rem;
+      color: #d3c4e3;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .stat-row {
+      font-size: 0.72rem;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stat-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-pink), var(--sunset-orange));
+      border-radius: 99px;
+    }
+
+    /* GTA VI CURIOSITIES */
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-left: 4px solid var(--neon-pink);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .feature-card:nth-child(even) {
+      border-left-color: var(--neon-cyan);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      background: rgba(255, 255, 255, 0.06);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-content h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .feature-content p {
+      font-size: 0.85rem;
+      color: #cbbad9;
+      line-height: 1.45;
+    }
+
+    /* THE OFFICIAL PROPOSAL / PACT */
+    .mission-box {
+      background: linear-gradient(160deg, rgba(43, 9, 56, 0.95) 0%, rgba(20, 7, 32, 0.98) 100%);
+      border: 2px solid var(--neon-pink);
+      border-radius: 22px;
+      padding: 24px 18px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(255, 42, 133, 0.25);
+      margin-bottom: 30px;
+    }
+
+    .mission-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--neon-pink), var(--sunset-orange));
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      padding: 3px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255, 42, 133, 0.5);
+    }
+
+    .mission-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .mission-text {
+      font-size: 0.95rem;
+      color: #e6d8f2;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .mission-text strong {
+      color: var(--neon-cyan);
+    }
+
+    .terms-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .terms-list {
+      list-style: none;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .terms-list li {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .terms-list li.checked {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: var(--neon-cyan);
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      color: #0d0614;
+      background: var(--neon-cyan);
+      font-weight: 800;
+    }
+
+    /* ACTION BUTTONS */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      min-height: 125px;
+    }
+
+    .btn-approve {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #00e676, #00b0ff);
+      color: #07120c;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 230, 118, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-approve:active {
+      transform: scale(0.97);
+    }
+
+    .btn-deny {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #bbb;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* MISSION PASSED MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 4, 15, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.35s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: linear-gradient(160deg, #1f0b2e 0%, #0d0614 100%);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.35);
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .mission-passed-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.3rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      line-height: 1;
+      text-shadow: 0 4px 18px rgba(255, 215, 0, 0.6), 2px 2px 0 #000;
+      margin-bottom: 6px;
+    }
+
+    .respect-plus {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.4);
+    }
+
+    .pass-certificate {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 215, 0, 0.5);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      text-align: left;
+      font-size: 0.86rem;
+      color: #e4d7f0;
+    }
+
+    .pass-certificate div {
+      margin-bottom: 6px;
+    }
+
+    .pass-certificate strong {
+      color: var(--neon-cyan);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      background: #25D366;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      color: #a997bd;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 6px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #7d6b91;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HUD -->
+  <header class="hud-bar">
+    <div class="hud-logo">
+      <span>🌴</span> VICE CITY FAMILY
+    </div>
+    <div class="wanted-stars" title="Nível de Amor pela Família: 5 Estrelas">
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="badge-launch">🔥 Lançamento Mundial Essa Semana 🔥</div>
+      <h1>
+        GRAND THEFT AUTO VI
+        <span class="vice-script">Operação: Carol &amp; Tiago</span>
+      </h1>
+      <p class="hero-subtitle">
+        Um comunicado oficial (e muito carinhoso) sobre o maior lançamento da década.
+      </p>
+
+      <!-- FAMILY POSTER -->
+      <div class="poster-wrapper">
+        <div class="poster-inner">
+          <img src="familia-gta.jpg" alt="Tiago, Carol, Antônio e Maria em Vice City - GTA VI" />
+          <div class="poster-overlay">
+            <div class="poster-tag">
+              <span>FAMÍLIA EM LEONIDA</span>
+              <span class="location">Vice City Beach</span>
+            </div>
+            <p class="poster-caption">
+              Carol, Tiago, Antônio &amp; Maria dominando Ocean Drive no pôr do sol.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE CREW -->
+    <section>
+      <h2 class="section-title">⚡ NOSSA <span class="accent">EQUIPE VIP</span></h2>
+      <p class="section-desc">Antes de explorar o mapa do jogo, essa aqui é a gangue oficial da vida real:</p>
+
+      <div class="crew-grid">
+        <div class="crew-card">
+          <div class="crew-role">👑 A Chefe Suprema</div>
+          <div class="crew-name">CAROL</div>
+          <p class="crew-bio">Dona do controle da casa, do coração do Tiago e única autoridade capaz de liberar o alvará do videogame.</p>
+          <div class="stat-row"><span>Mandar na Casa</span><span>100%</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div>
+        </div>
+
+        <div class="crew-card">
+          <div class="crew-role">🎮 O Piloto Solicitate</div>
+          <div class="crew-name">TIAGO</div>
+          <p class="crew-bio">Esperou 13 anos desde o GTA V! Marido dedicado e pai apaixonado pedindo algumas horinhas em Vice City.</p>
+          <div class="stat-row"><span>Ansiedade GTA VI</span><span>999%</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div>
+        </div>
+
+        <div class="crew-card">
+          <div class="crew-role">🏎️ Co-Piloto Sênior</div>
+          <div class="crew-name">ANTÔNIO</div>
+          <p class="crew-bio">Pronto pra escolher a cor dos carros esportivos e dar risada no colo do papai e da mamãe.</p>
+          <div class="stat-row"><span>Energia &amp; Fofura</span><span>100%</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div>
+        </div>
+
+        <div class="crew-card">
+          <div class="crew-role">🎀 Princesa de Vice City</div>
+          <div class="crew-name">MARIA</div>
+          <p class="crew-bio">Com seu vestidinho lilás e lacinho, já domina toda a praia de Leonida só com um olhar.</p>
+          <div class="stat-row"><span>Charme Absoluto</span><span>100%</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY GTA VI IS INSANE -->
+    <section>
+      <h2 class="section-title">🌴 POR QUE <span class="accent">GTA VI</span> É HISTÓRICO?</h2>
+      <p class="section-desc">Carol, olha só as coisas incríveis que colocaram nesse jogo depois de mais de uma década de espera:</p>
+
+      <div class="features-list">
+        <div class="feature-card">
+          <div class="feature-icon">💑</div>
+          <div class="feature-content">
+            <h3>Primeiro Casal Protagonista (Lucia &amp; Jason)</h3>
+            <p>Pela primeira vez na história da franquia, a história gira em torno de um casal parceiro em tudo — praticamente uma homenagem a nós dois (só que sem assaltar bancos 😂).</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌅</div>
+          <div class="feature-content">
+            <h3>Retorno a Vice City &amp; Estado de Leonida</h3>
+            <p>Inspirado em Miami e na Flórida! Praias com pôr do sol neon igualzinho à nossa foto, iates, pântanos com jacarés nos Everglades e estradas sobre o mar.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-content">
+            <h3>Redes Sociais e Mundo Ultra-Vivo</h3>
+            <p>O jogo tem uma internet própria dentro dele com vídeos curtos em tempo real das loucuras que acontecem na cidade, praias lotadas e inteligência artificial inédita.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⏳</div>
+          <div class="feature-content">
+            <h3>13 Anos de Espera (Desde 2013!)</h3>
+            <p>Quando o último GTA lançou, nem imaginávamos tudo que viveríamos juntos até hoje com o Antônio e a Maria. É um evento que só acontece uma vez por década!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE PERMISSION REQUEST -->
+    <section class="mission-box">
+      <div class="mission-tag">📜 MISSÃO PRINCIPAL: ALVARÁ DA ESPOSA</div>
+      <h2 class="mission-title">CAROL, VOCÊ AUTORIZA? 🥺</h2>
+      <p class="mission-text">
+        Eu, <strong>Tiago</strong>, venho humildemente pedir a sua permissão oficial para passar as <strong>próximas semanas</strong> explorando Vice City no GTA VI, mediante o cumprimento rigoroso das contrapartidas abaixo:
+      </p>
+
+      <div class="terms-title">✅ Termos de Compromisso do Tiago:</div>
+      <ul class="terms-list">
+        <li class="checked" onclick="this.classList.toggle('checked')">
+          <div class="check-circle">✓</div>
+          <span>Pausar (ou largar o controle na hora!) sempre que o <strong>Antônio</strong> ou a <strong>Maria</strong> precisarem do papai.</span>
+        </li>
+        <li class="checked" onclick="this.classList.toggle('checked')">
+          <div class="check-circle">✓</div>
+          <span>Garantir noite de iFood / jantar especial + massagem nos pés da <strong>Carol</strong>.</span>
+        </li>
+        <li class="checked" onclick="this.classList.toggle('checked')">
+          <div class="check-circle">✓</div>
+          <span>Manter as tarefas da casa e das crianças 100% em dia antes de ligar o videogame.</span>
+        </li>
+        <li class="checked" onclick="this.classList.toggle('checked')">
+          <div class="check-circle">✓</div>
+          <span>Deixar a Carol dirigir os carros conversíveis na praia de Vice City sempre que quiser!</span>
+        </li>
+      </ul>
+
+      <div class="btn-group" id="btnGroup">
+        <button class="btn-approve" id="btnApprove" onclick="approveMission()">
+          ✅ LIBERADO! PODE JOGAR, AMOR ❤️
+        </button>
+        <button class="btn-deny" id="btnDeny" onmouseover="dodgeButton()" onclick="dodgeButton()">
+          ❌ Negar Pedido
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      Feito com muito amor por Tiago para Carol, Antônio &amp; Maria ❤️🌴
+    </footer>
+  </main>
+
+  <!-- MODAL MISSION PASSED -->
+  <div class="modal-overlay" id="missionModal">
+    <div class="modal-card">
+      <div class="mission-passed-title">MISSION PASSED!</div>
+      <div class="respect-plus">RESPEITO &amp; AMOR +9999</div>
+
+      <div class="pass-certificate">
+        <div><strong>ALVARÁ Nº:</strong> GTA6-FAMILIA-VIP</div>
+        <div><strong>AUTORIZADO POR:</strong> Carol (A Melhor Esposa do Mundo)</div>
+        <div><strong>BENEFICIÁRIO:</strong> Tiago</div>
+        <div><strong>TESTEMUNHAS:</strong> Antônio &amp; Maria</div>
+        <div><strong>STATUS:</strong> ✅ Liberado pelas próximas semanas com direito a muitos beijos!</div>
+      </div>
+
+      <a class="btn-whatsapp" id="whatsappLink" href="#" target="_blank" rel="noopener">
+        📲 Enviar Alvará Oficial pro Tiago
+      </a>
+      <br />
+      <button class="btn-close-modal" onclick="closeModal()">Voltar para a página</button>
+    </div>
+  </div>
+
+  <script>
+    const denyPhrases = [
+      "🤔 Tem certeza, Carol?",
+      "🥺 Olha nossa foto que linda!",
+      "⏳ Foram 13 anos esperando!",
+      "🍕 Prometo pedir sua comida favorita!",
+      "👶 Antônio e Maria votaram SIM!",
+      "😂 Esse botão está com defeito!",
+      "❤️ Clica no botão verde, vai!"
+    ];
+    let denyCount = 0;
+
+    function dodgeButton() {
+      const btn = document.getElementById('btnDeny');
+      const approveBtn = document.getElementById('btnApprove');
+      btn.textContent = denyPhrases[denyCount % denyPhrases.length];
+      denyCount++;
+
+      const randomX = (Math.random() - 0.5) * 80;
+      const randomY = (Math.random() - 0.5) * 30;
+      btn.style.transform = `translate(${randomX}px, ${randomY}px) scale(0.92)`;
+
+      // Make approve button pulse bigger slightly
+      const scale = Math.min(1 + denyCount * 0.03, 1.12);
+      approveBtn.style.transform = `scale(${scale})`;
+    }
+
+    function approveMission() {
+      const modal = document.getElementById('missionModal');
+      modal.classList.add('active');
+
+      const msg = encodeURIComponent(
+        "🌴🎮 *ALVARÁ GTA VI APROVADO!* 🎮🌴\n\n" +
+        "Eu, Carol, autorizo oficialmente o Tiago a jogar GTA VI pelas próximas semanas (cumprindo todos os termos com a nossa família, Antônio e Maria)! ❤️😂"
+      );
+      document.getElementById('whatsappLink').href = `https://wa.me/?text=${msg}`;
+
+      launchConfetti();
+    }
+
+    function closeModal() {
+      document.getElementById('missionModal').classList.remove('active');
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff2a85', '#00f0ff', '#ffd700', '#ff7b00', '#00e676'];
+      for (let i = 0; i < 65; i++) {
+        const conf = document.createElement('div');
+        conf.style.position = 'fixed';
+        conf.style.zIndex = '3000';
+        conf.style.width = (Math.random() * 8 + 6) + 'px';
+        conf.style.height = (Math.random() * 8 + 6) + 'px';
+        conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.top = '-15px';
+        conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        conf.style.pointerEvents = 'none';
+        conf.style.transition = `transform ${Math.random() * 2 + 1.8}s linear, opacity 2.5s ease-in`;
+        document.body.appendChild(conf);
+
+        requestAnimationFrame(() => {
+          conf.style.transform = `translateY(105vh) translateX(${(Math.random() - 0.5) * 140}px) rotate(${Math.random() * 720}deg)`;
+          conf.style.opacity = '0';
+        });
+
+        setTimeout(() => conf.remove(), 3500);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,36 +1,17 @@
-import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Outfit, Permanent_Marker } from "next/font/google";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "600", "700", "800"],
-  variable: "--font-outfit",
-});
-
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bebas",
-});
-
-const permanentMarker = Permanent_Marker({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-marker",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
-  title: "GTA VI: Edição Especial Família — Pedido Oficial para Carol",
+  title: "TabNews — Em Construção",
   description:
-    "Um comunicado oficial (e muito carinhoso) sobre o maior lançamento da década.",
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+    "Estamos nesse exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto.",
 };
 
 export default function RootLayout({
@@ -39,10 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${outfit.variable} ${bebasNeue.variable} ${permanentMarker.variable}`}
-    >
+    <html lang="pt-BR" className={inter.variable}>
       <body>{children}</body>
     </html>
   );

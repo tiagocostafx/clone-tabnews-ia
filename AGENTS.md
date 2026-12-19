@@ -8,24 +8,22 @@ Before any Next.js work, find and read the relevant doc in `node_modules/next/di
 
 ## Visão Geral do Projeto
 
-Página web interativa (mobile-first) em português com estética neon de **GTA VI (Vice City / Leonida)**, criada por **Tiago** para sua esposa **Carol** (com participação dos filhos **Antônio** e **Maria**), apresentando curiosidades do jogo e um pedido bem-humorado de "Alvará Oficial" para jogar nas próximas semanas.
+Clone do [TabNews](https://www.tabnews.com.br) construído com IA em Next.js. Atualmente exibe a página "Em Construção" consultando em tempo real a API pública do TabNews a cada acesso.
 
 - **Domínio de Produção**: `https://codespace.dev.br` (hospedado na Vercel, projeto `clone-tabnews-ia`).
-- **Stack**: Next.js `16.2.12` (App Router + Turbopack), React 19, TypeScript, CSS moderno com variáveis de fontes via `next/font/google`.
+- **Stack**: Next.js `16.2.12` (App Router + Turbopack), React 19, TypeScript, CSS moderno com fonte `Inter` via `next/font/google`.
 
 ## Estrutura de Arquivos
 
-- `app/layout.tsx` — Root Layout (`pt-BR`), `Metadata`, `Viewport` e configuração das fontes (`Outfit`, `Bebas Neue` e `Permanent Marker`) via `next/font/google`.
-- `app/page.tsx` — Server Component principal com HUD, pôster da família, cards da equipe VIP e curiosidades do GTA VI.
-- `app/MissionBox.tsx` — Client Component (`"use client"`) isolando toda a interatividade (checklist de termos, botão "Negar Pedido" que desvia, confetes e modal "MISSION PASSED!" com compartilhamento via WhatsApp).
-- `app/globals.css` — Estilização global responsiva no tema Vice City.
-- `public/familia-gta.jpg` — Arte original da família (`1195x1600`).
+- `app/layout.tsx` — Root Layout (`pt-BR`), `Metadata` e fonte `Inter` via `next/font/google`.
+- `app/page.tsx` — Server Component dinâmico (`force-dynamic`) exibindo a página "Em Construção", a quantidade de conteúdos publicados no TabNews (lida da API pública `/api/v1/contents?page=1&per_page=1&strategy=new` via cabeçalho `x-pagination-total-rows`) e o link para o site oficial.
+- `app/ConfettiBurst.tsx` — Client Component (`"use client"`) que dispara a animação de confetes ao carregar a página usando `react-confetti`.
+- `app/globals.css` — Estilização global responsiva inspirada no visual limpo do TabNews.
 
 ## Convenções e Restrições
 
-1. **Simplicidade e Código Mínimo**: Evite dependências externas desnecessárias, abstrações excessivas ou bibliotecas pesadas de UI/animação quando CSS e React puro resolverem de forma limpa.
-2. **Qualidade Original da Imagem**: A imagem `/familia-gta.jpg` deve ser exibida em sua resolução original (`1195x1600`) sem perda de qualidade (`unoptimized` e `priority` no componente `next/image`).
-3. **Idioma**: Todo o conteúdo visível da interface deve permanecer em português (`pt-BR`).
+1. **Simplicidade e Código Mínimo**: Evite dependências externas desnecessárias ou abstrações excessivas.
+2. **Idioma**: Todo o conteúdo visível da interface deve permanecer em português (`pt-BR`).
 
 ## Comandos Úteis
 

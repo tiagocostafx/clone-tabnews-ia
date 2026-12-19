@@ -1,170 +1,146 @@
-import Image from "next/image";
-import { MissionBox } from "./MissionBox";
+import { Suspense } from "react";
+import { ConfettiBurst } from "./ConfettiBurst";
 
-const CREW = [
-  {
-    role: "👑 A Chefe Suprema",
-    name: "CAROL",
-    bio: "Dona do controle da casa, do coração do Tiago e única autoridade capaz de liberar o alvará do videogame.",
-    statLabel: "Mandar na Casa",
-    statValue: "100%",
-  },
-  {
-    role: "🎮 O Piloto Solicitate",
-    name: "TIAGO",
-    bio: "Esperou 13 anos desde o GTA V! Marido dedicado e pai apaixonado pedindo algumas horinhas em Vice City.",
-    statLabel: "Ansiedade GTA VI",
-    statValue: "999%",
-  },
-  {
-    role: "🏎️ Co-Piloto Sênior",
-    name: "ANTÔNIO",
-    bio: "Pronto pra escolher a cor dos carros esportivos e dar risada no colo do papai e da mamãe.",
-    statLabel: "Energia & Fofura",
-    statValue: "100%",
-  },
-  {
-    role: "🎀 Princesa de Vice City",
-    name: "MARIA",
-    bio: "Com seu vestidinho lilás e lacinho, já domina toda a praia de Leonida só com um olhar.",
-    statLabel: "Charme Absoluto",
-    statValue: "100%",
-  },
-];
+export const dynamic = "force-dynamic";
 
-const FEATURES = [
-  {
-    icon: "💑",
-    title: "Primeiro Casal Protagonista (Lucia & Jason)",
-    text: "Pela primeira vez na história da franquia, a história gira em torno de um casal parceiro em tudo — praticamente uma homenagem a nós dois (só que sem assaltar bancos 😂).",
-  },
-  {
-    icon: "🌅",
-    title: "Retorno a Vice City & Estado de Leonida",
-    text: "Inspirado em Miami e na Flórida! Praias com pôr do sol neon igualzinho à nossa foto, iates, pântanos com jacarés nos Everglades e estradas sobre o mar.",
-  },
-  {
-    icon: "📱",
-    title: "Redes Sociais e Mundo Ultra-Vivo",
-    text: "O jogo tem uma internet própria dentro dele com vídeos curtos em tempo real das loucuras que acontecem na cidade, praias lotadas e inteligência artificial inédita.",
-  },
-  {
-    icon: "⏳",
-    title: "13 Anos de Espera (Desde 2013!)",
-    text: "Quando o último GTA lançou, nem imaginávamos tudo que viveríamos juntos até hoje com o Antônio e a Maria. É um evento que só acontece uma vez por década!",
-  },
-];
+const TABNEWS_API_URL =
+  "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new";
+
+const numberFormatter = new Intl.NumberFormat("pt-BR");
+
+async function getPublishedContentsCount(): Promise<number | null> {
+  try {
+    const response = await fetch(TABNEWS_API_URL, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    const totalRowsHeader = response.headers.get("x-pagination-total-rows");
+    if (!totalRowsHeader) {
+      return null;
+    }
+
+    const total = Number.parseInt(totalRowsHeader, 10);
+    return Number.isNaN(total) ? null : total;
+  } catch {
+    return null;
+  }
+}
+
+async function PublishedContentsCount() {
+  const publishedCount = await getPublishedContentsCount();
+
+  if (publishedCount === null) {
+    return (
+      <strong className="stats-value stats-fallback">
+        Indisponível no momento
+      </strong>
+    );
+  }
+
+  return (
+    <strong className="stats-value">
+      {numberFormatter.format(publishedCount)}
+    </strong>
+  );
+}
 
 export default function HomePage() {
   return (
-    <>
-      <header className="hud-bar">
-        <div className="hud-logo">
-          <span>🌴</span> VICE CITY FAMILY
-        </div>
-        <div
-          className="wanted-stars"
-          title="Nível de Amor pela Família: 5 Estrelas"
-        >
-          {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i} className="star">
-              ★
+    <div className="page-shell">
+      <ConfettiBurst />
+
+      <header className="top-bar">
+        <div className="top-bar-inner">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M7.5 9h9M7.5 13h6M7.5 17h4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
-          ))}
+            <span className="brand-name">TabNews</span>
+            <span className="brand-tag">Clone com IA</span>
+          </div>
+          <span className="status-pill">Em Construção</span>
         </div>
       </header>
 
-      <main className="container">
-        <section className="hero">
-          <div className="badge-launch">🔥 Lançamento Mundial Essa Semana 🔥</div>
-          <h1>
-            GRAND THEFT AUTO VI
-            <span className="vice-script">Operação: Carol &amp; Tiago</span>
+      <main className="main-content">
+        <section className="construction-card" aria-labelledby="page-title">
+          <div className="badge">
+            <span className="badge-dot" aria-hidden="true" />
+            Em Construção
+          </div>
+
+          <h1 id="page-title" className="headline">
+            Reconstruindo o TabNews
           </h1>
-          <p className="hero-subtitle">
-            Um comunicado oficial (e muito carinhoso) sobre o maior lançamento
-            da década.
+
+          <p className="description">
+            Estamos nesse exato momento reconstruindo o TabNews, um lugar na
+            internet para quem trabalha com tecnologia e precisa consumir
+            conteúdos com valor concreto.
           </p>
 
-          <div className="poster-wrapper">
-            <div className="poster-inner">
-              <Image
-                src="/familia-gta.jpg"
-                alt="Tiago, Carol, Antônio e Maria em Vice City - GTA VI"
-                width={1195}
-                height={1600}
-                priority
-                unoptimized
-              />
-              <div className="poster-overlay">
-                <div className="poster-tag">
-                  <span>FAMÍLIA EM LEONIDA</span>
-                  <span className="location">Vice City Beach</span>
-                </div>
-                <p className="poster-caption">
-                  Carol, Tiago, Antônio &amp; Maria dominando Ocean Drive no pôr
-                  do sol.
-                </p>
-              </div>
-            </div>
+          <div className="stats-box" aria-live="polite">
+            <span className="stats-label">
+              Conteúdos publicados no TabNews oficial
+            </span>
+            <Suspense
+              fallback={
+                <strong
+                  className="stats-value stats-loading"
+                  aria-label="Carregando quantidade de conteúdos"
+                >
+                  —
+                </strong>
+              }
+            >
+              <PublishedContentsCount />
+            </Suspense>
+            <span className="stats-note">
+              Consultado em tempo real na API pública a cada acesso
+            </span>
+          </div>
+
+          <div className="actions">
+            <a
+              href="https://www.tabnews.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="official-link"
+            >
+              Acessar o TabNews oficial
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </section>
-
-        <section>
-          <h2 className="section-title">
-            ⚡ NOSSA <span className="accent">EQUIPE VIP</span>
-          </h2>
-          <p className="section-desc">
-            Antes de explorar o mapa do jogo, essa aqui é a gangue oficial da
-            vida real:
-          </p>
-
-          <div className="crew-grid">
-            {CREW.map((member) => (
-              <div key={member.name} className="crew-card">
-                <div className="crew-role">{member.role}</div>
-                <div className="crew-name">{member.name}</div>
-                <p className="crew-bio">{member.bio}</p>
-                <div className="stat-row">
-                  <span>{member.statLabel}</span>
-                  <span>{member.statValue}</span>
-                </div>
-                <div className="stat-bar">
-                  <div className="stat-fill" style={{ width: "100%" }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <h2 className="section-title">
-            🌴 POR QUE <span className="accent">GTA VI</span> É HISTÓRICO?
-          </h2>
-          <p className="section-desc">
-            Carol, olha só as coisas incríveis que colocaram nesse jogo depois
-            de mais de uma década de espera:
-          </p>
-
-          <div className="features-list">
-            {FEATURES.map((feat) => (
-              <div key={feat.title} className="feature-card">
-                <div className="feature-icon">{feat.icon}</div>
-                <div className="feature-content">
-                  <h3>{feat.title}</h3>
-                  <p>{feat.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <MissionBox />
-
-        <footer>
-          Feito com muito amor por Tiago para Carol, Antônio &amp; Maria ❤️🌴
-        </footer>
       </main>
-    </>
+
+      <footer className="footer">
+        <p>Projeto clone-tabnews-ia &middot; Construído com Next.js e IA</p>
+      </footer>
+    </div>
   );
 }

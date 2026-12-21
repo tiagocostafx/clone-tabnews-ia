@@ -1,1 +1,1 @@
-export   const   ciLintTest: any = 'erro proposital de ESLint e Prettier'
+export const ciLintTest: string = "teste de ESLint e Prettier aprovado";

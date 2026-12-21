@@ -23,6 +23,7 @@ Clone do [TabNews](https://www.tabnews.com.br) construído com IA em Next.js. At
 - `eslint.config.mjs` — Flat config oficial do Next.js 16 (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript` e `eslint-config-prettier/flat`).
 - `.prettierrc` e `.prettierignore` — Configuração de formatação do Prettier.
 - `.husky/pre-commit` — Hook de pré-commit do Husky v9 que executa `npx lint-staged` (ESLint + Prettier nos arquivos staged).
+- `.github/workflows/lint.yml` — Workflow do GitHub Actions que executa `npm run lint` e `npm run format:check` em pull requests.
 
 ## Convenções e Restrições
 

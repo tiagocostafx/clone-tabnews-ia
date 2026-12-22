@@ -23,7 +23,8 @@ Clone do [TabNews](https://www.tabnews.com.br) construído com IA em Next.js. At
 - `eslint.config.mjs` — Flat config oficial do Next.js 16 (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript` e `eslint-config-prettier/flat`).
 - `.prettierrc` e `.prettierignore` — Configuração de formatação do Prettier.
 - `.husky/pre-commit` — Hook de pré-commit do Husky v9 que executa `npx lint-staged` (ESLint + Prettier nos arquivos staged).
-- `.github/workflows/lint.yml` — Workflow do GitHub Actions que executa `npm run lint` e `npm run format:check` em pull requests.
+- `.github/workflows/lint.yml` — Workflow do GitHub Actions que executa `npm run lint`, `npm run format:check` e `npm test` em jobs paralelos nos pull requests.
+- `vitest.config.mts` e `tests/home.test.ts` — Configuração do Vitest e testes de integração contra o servidor de produção (home `200` com "Em Construção" e rota inexistente `404`).
 
 ## Convenções e Restrições
 
@@ -39,3 +40,4 @@ Clone do [TabNews](https://www.tabnews.com.br) construído com IA em Next.js. At
 - `npm run lint` — Executa o ESLint (Next.js Core Web Vitals + TypeScript).
 - `npm run format` — Formata os arquivos do projeto com Prettier.
 - `npm run format:check` — Verifica se todos os arquivos seguem a formatação do Prettier.
+- `npm test` — Gera o build de produção, sobe o servidor, executa os testes do Vitest e desliga o servidor ao final.
